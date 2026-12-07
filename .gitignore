@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+output/*
+!output/.gitkeep
+!output/team_offense_summary.csv
+!output/rejected_plays.csv
+!output/run_metrics.json

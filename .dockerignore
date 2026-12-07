@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+assets/
+data/*.csv.gz
+.env

@@ -1,0 +1,19 @@
+[project]
+name = "nfl-etl"
+version = "1.0.0"
+description = "Containerized ETL pipeline: NFL play-by-play -> per-team offensive efficiency summary"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v -p no:cacheprovider"

@@ -1,0 +1,10 @@
+{
+  "input": "data/sample/pbp_sample.csv",
+  "records_read": 673,
+  "duplicates_removed": 0,
+  "non_scrimmage_filtered": 205,
+  "records_rejected": 0,
+  "plays_kept": 468,
+  "teams_written": 8,
+  "elapsed_seconds": 0.011
+}

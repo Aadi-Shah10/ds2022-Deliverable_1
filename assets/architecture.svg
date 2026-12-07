@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="600" fill="#ffffff"/>
+
+  <!-- Host machine -->
+  <rect x="10" y="10" width="1140" height="580" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="26" y="36" font-size="16" font-weight="bold">Host machine (any computer with Docker)</text>
+
+  <!-- Container boundary -->
+  <rect x="250" y="60" width="680" height="500" rx="10" fill="#ffffff" stroke="#0969da" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="268" y="84" font-size="14" font-weight="bold" fill="#0969da">Docker container: nfl-etl image</text>
+  <text x="268" y="102" font-size="12" fill="#0969da">python:3.13-slim + pandas (uv.lock) · runs python -m nfl_etl.pipeline</text>
+
+  <!-- Bundled sample input (inside image) -->
+  <rect x="280" y="120" width="250" height="62" rx="6" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="292" y="141" font-weight="bold">Sample input (in image)</text>
+  <text x="292" y="158" font-size="12">data/sample/pbp_sample.csv</text>
+  <text x="292" y="174" font-size="12">CSV · 673 plays · 4 games, Week 1</text>
+
+  <!-- Optional full input on host -->
+  <rect x="26" y="250" width="190" height="140" rx="6" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="38" y="272" font-weight="bold">Optional full input</text>
+  <text x="38" y="292" font-size="12">./data/</text>
+  <text x="38" y="308" font-size="12">play_by_play_2025.csv.gz</text>
+  <text x="38" y="324" font-size="12">CSV.GZ · 48,771 plays</text>
+  <text x="38" y="340" font-size="12">source: nflverse-data</text>
+  <text x="38" y="368" font-size="11" fill="#57606a">mounted with</text>
+  <text x="38" y="382" font-size="11" fill="#57606a">-v ./data:/app/data</text>
+
+  <!-- Extract -->
+  <rect x="280" y="240" width="170" height="170" rx="6" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="365" y="264" text-anchor="middle" font-weight="bold" font-size="15">Extract</text>
+  <text x="365" y="282" text-anchor="middle" font-size="11" fill="#57606a">extract.py</text>
+  <text x="292" y="306" font-size="12">• read CSV / CSV.GZ</text>
+  <text x="292" y="324" font-size="12">• keep 14 required</text>
+  <text x="304" y="340" font-size="12">columns</text>
+  <text x="292" y="358" font-size="12">• all values as text</text>
+  <text x="292" y="376" font-size="12">• error if file or</text>
+  <text x="304" y="392" font-size="12">columns missing</text>
+
+  <!-- Transform -->
+  <rect x="500" y="210" width="190" height="270" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="595" y="234" text-anchor="middle" font-weight="bold" font-size="15">Transform</text>
+  <text x="595" y="252" text-anchor="middle" font-size="11" fill="#57606a">transform.py</text>
+  <text x="512" y="278" font-size="12">1. drop duplicate plays</text>
+  <text x="526" y="294" font-size="12">(game_id, play_id)</text>
+  <text x="512" y="316" font-size="12">2. keep pass/run plays</text>
+  <text x="512" y="338" font-size="12">3. reject missing or</text>
+  <text x="526" y="354" font-size="12">non-numeric values</text>
+  <text x="512" y="376" font-size="12">4. convert types</text>
+  <text x="512" y="398" font-size="12">5. flag success, explosive,</text>
+  <text x="526" y="414" font-size="12">turnover per play</text>
+  <text x="512" y="436" font-size="12">6. summarize per team:</text>
+  <text x="526" y="452" font-size="12">EPA/play, yards/play,</text>
+  <text x="526" y="468" font-size="12">success rate, ...</text>
+
+  <!-- Load -->
+  <rect x="740" y="240" width="170" height="170" rx="6" fill="#fbefff" stroke="#8250df"/>
+  <text x="825" y="264" text-anchor="middle" font-weight="bold" font-size="15">Load</text>
+  <text x="825" y="282" text-anchor="middle" font-size="11" fill="#57606a">load.py</text>
+  <text x="752" y="306" font-size="12">• write summary CSV</text>
+  <text x="752" y="326" font-size="12">• write rejected rows</text>
+  <text x="764" y="342" font-size="12">with reason</text>
+  <text x="752" y="362" font-size="12">• write run metrics</text>
+  <text x="764" y="378" font-size="12">(counts + time)</text>
+  <text x="752" y="398" font-size="12">→ /app/output</text>
+
+  <!-- Output on host -->
+  <rect x="958" y="230" width="178" height="200" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+  <text x="970" y="252" font-weight="bold">Output (persists)</text>
+  <text x="970" y="272" font-size="12">./output/ on the host</text>
+  <text x="970" y="298" font-size="12">team_offense_summary.csv</text>
+  <text x="970" y="316" font-size="12">rejected_plays.csv</text>
+  <text x="970" y="334" font-size="12">run_metrics.json</text>
+  <text x="970" y="362" font-size="11" fill="#57606a">mounted with</text>
+  <text x="970" y="376" font-size="11" fill="#57606a">-v ./output:/app/output</text>
+  <text x="970" y="400" font-size="11" fill="#57606a">remains after the</text>
+  <text x="970" y="414" font-size="11" fill="#57606a">container exits</text>
+
+  <!-- Arrows -->
+  <line x1="365" y1="182" x2="365" y2="238" stroke="#1f2328" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="373" y="214" font-size="11" fill="#57606a">CSV (default)</text>
+
+  <line x1="216" y1="325" x2="278" y2="325" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="247" y="316" text-anchor="middle" font-size="11" fill="#57606a">CSV.GZ</text>
+
+  <line x1="450" y1="325" x2="498" y2="325" stroke="#1f2328" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="475" y="300" text-anchor="middle" font-size="11" fill="#57606a">DataFrame</text>
+  <text x="475" y="314" text-anchor="middle" font-size="11" fill="#57606a">(text)</text>
+
+  <line x1="690" y1="325" x2="738" y2="325" stroke="#1f2328" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="714" y="286" text-anchor="middle" font-size="11" fill="#57606a">summary,</text>
+  <text x="714" y="300" text-anchor="middle" font-size="11" fill="#57606a">rejects,</text>
+  <text x="714" y="314" text-anchor="middle" font-size="11" fill="#57606a">counts</text>
+
+  <line x1="910" y1="325" x2="956" y2="325" stroke="#1f2328" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="933" y="300" text-anchor="middle" font-size="11" fill="#57606a">CSV +</text>
+  <text x="933" y="314" text-anchor="middle" font-size="11" fill="#57606a">JSON</text>
+
+  <!-- Legend -->
+  <line x1="280" y1="530" x2="310" y2="530" stroke="#0969da" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="318" y="534" font-size="12">container boundary</text>
+  <line x1="470" y1="530" x2="500" y2="530" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="508" y="534" font-size="12">optional input (--input flag)</text>
+  <text x="280" y="552" font-size="12">No external services: everything runs locally.</text>
+</svg>
