@@ -1,7 +1,9 @@
 FROM python:3.13-slim
 LABEL org.opencontainers.image.title=nfl-etl \
       org.opencontainers.image.description="ETL pipeline: NFL play-by-play -> per-team offensive efficiency summary" \
-      org.opencontainers.image.source=https://github.com/Aadi-Shah10/ds2022-Deliverable_1
+      org.opencontainers.image.source=https://github.com/Aadi-Shah10/ds2022-Deliverable_1 \
+      org.opencontainers.image.version=1.0.0 \
+      org.opencontainers.image.licenses=MIT
 
 # uv installs the exact dependency versions pinned in uv.lock
 COPY --from=ghcr.io/astral-sh/uv:0.12.18 /uv /bin/uv

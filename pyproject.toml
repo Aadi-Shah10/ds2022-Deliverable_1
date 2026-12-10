@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "pandas>=2.2",
+    "pymongo>=4.20.2",
 ]
 
 [dependency-groups]
@@ -15,5 +16,5 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
 addopts = "-v -p no:cacheprovider"
